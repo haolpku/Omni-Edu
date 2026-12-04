@@ -417,6 +417,7 @@ OmniEdu supports research, educational prototypes, and teacher-assistance tools.
 
 We thank the authors and maintainers of the underlying models, datasets, benchmarks, and the LLaMA-Factory ecosystem.
 
+Thanks to the [Linux.do](https://linux.do/) community for its support.
 
 ## Join the Community
 Join the conversation, share ideas, and help shape the future of AI education together!
