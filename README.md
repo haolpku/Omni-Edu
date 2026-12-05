@@ -345,6 +345,12 @@ curl http://localhost:8000/v1/chat/completions \
 
 ## Dataset
 
+### OmniEdu-Pro reinforcement learning data
+
+The final reinforcement learning dataset for OmniEdu-Pro contains **20,714 examples** in total, with **19,714 education-specific examples** and **1,000 general-purpose examples**.
+
+### Original OmniEdu supervised fine-tuning data
+
 Load the released instruction mixture from [Hugging Face](https://huggingface.co/datasets/lhpku20010120/Omni-Edu):
 
 ```bash
