@@ -9,11 +9,29 @@
 Hao Liang · Qihan Lin · Meiyi Qiang · Linzhuang Sun · Hengyi Feng · Mingrui Chen · Sizhe Qiu · Wentao Zhang<br>
 Peking University · University of the Chinese Academy of Sciences · Zhongguancun Academy
 
-**November 2026:** **OmniEdu-Pro** weights are available in **4B, 9B, and 27B**, with **BF16 and GGUF** downloads at every scale. [Hugging Face collection](https://huggingface.co/collections/lhpku20010120/omniedu-pro) · [Choose a Pro checkpoint](#omniedu-pro).
+**November 2026:** **OmniEdu-Pro** weights are available in **4B, 9B, and 27B**, with **BF16 and GGUF** downloads at every scale. [Hugging Face collection](https://huggingface.co/collections/lhpku20010120/omniedu-pro) · [Choose a Pro checkpoint](#omniedu-pro) · [Pro benchmark results](#omniedu-pro-results).
 
 **October 2026:** FP8 checkpoints are available at all three scales, with **37%–44% smaller weight downloads** and per-benchmark BF16/FP8 comparisons. [Choose a checkpoint](#original-omniedu) · [Compare FP8 results](#fp8-evaluation).
 
 **September 2026:** Paper, model weights, and training data are available. Original BF16 results follow [arXiv v1, submitted September 19, 2026](https://arxiv.org/abs/2609.23088v1).
+
+## OmniEdu-Pro results
+
+In the September 22, 2026 evaluation, all three OmniEdu-Pro sizes outscored the four frontier models below on pedagogical tutoring. **OmniEdu-Pro-27B scored 72.05**, 9.41 points above Claude-Fable-5.2. GPT-6.2-Astra led the comparison on curriculum grounding and K–12 problem solving.
+
+| Model | Curriculum grounding | K–12 problem solving | Pedagogical tutoring |
+| --- | ---: | ---: | ---: |
+| OmniEdu-Pro-4B | 79.79 | 70.44 | 64.63 |
+| OmniEdu-Pro-9B | 81.63 | 74.27 | 65.90 |
+| OmniEdu-Pro-27B | 83.73 | 78.29 | **72.05** |
+| GPT-6.1-Sol | 77.90 | 82.02 | 58.07 |
+| GPT-6.2-Astra | **84.80** | **88.24** | 55.98 |
+| Claude-Fable-5.2 | 77.23 | 87.89 | 62.64 |
+| Kimi-K3.1-Pro | 78.07 | 81.80 | 55.68 |
+
+Scores are out of 100. Each column averages three benchmarks with equal weight. Curriculum grounding includes K12-Bench from [K12-KGraph](https://github.com/haolpku/K12-KGraph), alongside MathFish and EDUMATH. Tutoring uses MathTutorBench Overall, TutorBench, and LongTutor.
+
+[Charts and scoring formulas](https://haolpku.github.io/Omni-Edu/#results) · [All 13 models (CSV)](data/omniedu-pro-scores.csv) · [Raw benchmark metrics (JSON)](data/omniedu-pro-benchmarks.json). To reproduce the charts and scores, run `python3 scripts/update_pro_results.py`.
 
 ## Why OmniEdu?
 
@@ -41,8 +59,6 @@ All Pro checkpoints are available in the [OmniEdu-Pro Hugging Face collection](h
 | OmniEdu-Pro-27B | [Omni-Edu-Pro-27B](https://huggingface.co/lhpku20010120/Omni-Edu-Pro-27B) | [Omni-Edu-Pro-27B-GGUF](https://huggingface.co/lhpku20010120/Omni-Edu-Pro-27B-GGUF) |
 
 The BF16 repositories contain safetensors checkpoints. Open each GGUF repository to choose from its available files and quantization formats.
-
-The [project page](https://haolpku.github.io/Omni-Edu/#results) reports the September 22 Pro comparison across curriculum grounding, K–12 problem solving, and pedagogical tutoring. [Raw metrics](data/omniedu-pro-benchmarks.json) and [composite scores](data/omniedu-pro-scores.csv) are included in this repository. To regenerate the website charts, full comparison table, scoring formulas, and CSV from the raw metrics, run `python3 scripts/update_pro_results.py` (Python standard library only).
 
 ### Original OmniEdu
 
